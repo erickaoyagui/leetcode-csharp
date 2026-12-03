@@ -1,0 +1,29 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace Solutions
+{
+    public class PalindromeNumberSolution
+    {
+        public bool IsPalindrome(int x)
+        {
+            bool isPalindrome = true;
+            if (x < 0) return false;
+            string numberString = x.ToString();
+            for (int i = 0; i < numberString.Length / 2; i++)
+            {
+                int j = numberString.Length - 1 - i;
+                //Console.WriteLine("i: " + i + " - " + numberString[i]);
+                //Console.WriteLine("j: " + j + " - " + numberString[j]);
+                if (numberString[i] != numberString[numberString.Length - 1 - i])
+                {
+                    return false;
+                }
+            }
+            return isPalindrome;
+        }
+    }
+}
